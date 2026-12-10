@@ -121,9 +121,7 @@ export default async function SourceEditorPage({
       {requiresPublicationAssurance && !capabilities.canEditMetadata ? (
         <p className="admin-status-banner" role="status">
           This Source is connected to a published or scheduled Story. Only a
-          Publisher AAL2 session can correct it. {access.role === "publisher" ? (
-            <Link href="/admin/mfa/challenge">Verify this session</Link>
-          ) : null}
+          Publisher can correct it while the Source remains editable.
         </p>
       ) : null}
 

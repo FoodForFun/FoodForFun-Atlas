@@ -1,5 +1,8 @@
 # FoodForFun Atlas — Phase B Authentication and Admin Shell
 
+> Policy update (2026-12-10): [Optional Publisher MFA](27_Optional_Publisher_MFA.md)
+> supersedes the mandatory AAL2 requirements described in this historical phase document.
+
 **Document Version:** 0.1
 
 **Project Version:** 0.1

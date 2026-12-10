@@ -304,7 +304,6 @@ export function getStoryPublicationState(
 }
 
 export function getStoryTransitions({
-  aal,
   role,
   story,
   userId,
@@ -320,7 +319,7 @@ export function getStoryTransitions({
 
   const isOwner = story.created_by === userId;
   const isEditor = role === "editor" || role === "publisher";
-  const isPublisherAal2 = role === "publisher" && aal === "aal2";
+  const isPublisher = role === "publisher";
   const transitions: StoryTransition[] = [];
 
   if (story.status === "draft" && (role !== "contributor" || isOwner)) {
@@ -362,7 +361,7 @@ export function getStoryTransitions({
     });
   }
 
-  if (story.status === "approved" && isPublisherAal2) {
+  if (story.status === "approved" && isPublisher) {
     transitions.push({
       confirmation:
         "I confirm that this Story has passed publication checks and may become public at the UTC time below.",
@@ -372,7 +371,7 @@ export function getStoryTransitions({
     });
   }
 
-  if (story.status === "published" && isPublisherAal2) {
+  if (story.status === "published" && isPublisher) {
     transitions.push({
       confirmation:
         "I confirm that this Story should be removed from public access and returned to Approved.",
@@ -382,7 +381,7 @@ export function getStoryTransitions({
     });
   }
 
-  if (story.status === "archived" && isPublisherAal2) {
+  if (story.status === "archived" && isPublisher) {
     transitions.push({
       confirmation:
         "I confirm that this archived Story should be restored to Approved.",
@@ -392,7 +391,7 @@ export function getStoryTransitions({
     });
   }
 
-  if (story.status !== "archived" && isPublisherAal2) {
+  if (story.status !== "archived" && isPublisher) {
     transitions.push({
       confirmation:
         "I confirm that this Story should be archived and removed from public access.",
@@ -411,9 +410,9 @@ export function getStoryCapabilities(parameters: {
   story: EditorialStory;
   userId: string;
 }) {
-  const { aal, role, story, userId } = parameters;
+  const { role, story, userId } = parameters;
   const isOwner = story.created_by === userId;
-  const publisherAal2 = role === "publisher" && aal === "aal2";
+  const isPublisher = role === "publisher";
   const nonPublicEditable =
     story.status === "draft" ||
     story.status === "needs_review" ||
@@ -425,14 +424,13 @@ export function getStoryCapabilities(parameters: {
       isOwner &&
       (story.status === "draft" || story.status === "needs_review")) ||
       (role === "editor" && nonPublicEditable) ||
-      (role === "publisher" &&
-        (story.status !== "published" || publisherAal2)));
+      isPublisher);
 
   return {
-    canDelete: publisherAal2 && !story.deleted_at,
+    canDelete: isPublisher && !story.deleted_at,
     canEdit,
     canPreview: !story.deleted_at,
-    canRestore: publisherAal2 && Boolean(story.deleted_at),
+    canRestore: isPublisher && Boolean(story.deleted_at),
     transitions: getStoryTransitions(parameters),
   };
 }

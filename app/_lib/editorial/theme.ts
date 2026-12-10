@@ -97,7 +97,6 @@ export function canCreateThemes(role: EditorialRole) {
 }
 
 export function getThemeCapabilities({
-  aal,
   role,
   theme,
 }: {
@@ -110,8 +109,8 @@ export function getThemeCapabilities({
     canDeactivate: canEdit && theme.is_active,
     canEdit,
     canReactivate:
-      canEdit && !theme.is_active && role === "publisher" && aal === "aal2",
-    reactivationRequiresAal2: !theme.is_active,
+      canEdit && !theme.is_active && role === "publisher",
+    reactivationRequiresConfirmation: !theme.is_active,
   };
 }
 

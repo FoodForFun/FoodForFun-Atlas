@@ -67,9 +67,9 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
       {access.role === "publisher" &&
       mfa.sessionState === "enrollment-required" ? (
         <p className="admin-status-banner" role="status">
-          Publisher-sensitive operations require AAL2.{" "}
+          MFA is optional for Publisher operations.{" "}
           <Link href="/admin/mfa/enroll">Enroll a TOTP authenticator</Link>{" "}
-          before publication-level work begins.
+          if you want to verify this session with a second factor.
         </p>
       ) : null}
 
@@ -117,8 +117,7 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
         </div>
         <div>
           <p>
-            Review enrolled authenticators and verify the assurance level needed
-            for sensitive Publisher operations.
+            Manage optional authenticators and second-factor session verification.
           </p>
           <Link className="admin-primary-link" href="/admin/mfa">
             View MFA status

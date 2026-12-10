@@ -330,7 +330,7 @@ export async function updateSourcePrivateDetailsAction(
         changes: validated.data,
         // If the read above failed, only an explicit public-edit confirmation
         // is forwarded. The database RPC independently enforces Publisher
-        // AAL2 plus confirmation whenever publication assurance is required.
+        // role plus confirmation whenever publication assurance is required.
         confirmed:
           record?.requiresPublicationAssurance ??
           readFormValue(formData, "confirm_public_source_edit") ===

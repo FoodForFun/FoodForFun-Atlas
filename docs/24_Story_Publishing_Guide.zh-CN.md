@@ -28,7 +28,7 @@
 - 一个已经登录的 Supabase Auth 账号。
 - 一条有效的 editorial membership。
 - 创建或编辑 Place、Theme 需要 Editor 或 Publisher 角色。
-- 正式发布需要 Publisher 角色，并且当前会话达到 AAL2。
+- 正式发布需要有效的 Publisher 角色；邮箱和密码登录即可，MFA 为可选。
 - 手机上安装可生成六位验证码的 TOTP authenticator。
 
 不要把密码、TOTP 验证码、二维码或 MFA setup secret 发到 GitHub Issue、聊天、截图或日志中。
@@ -146,20 +146,15 @@ Draft → Needs Review → Approved → Published
 
 需要返工时，可使用 **Return to draft** 或 **Return to review**。
 
-## 9. 完成 MFA 并发布
+## 9. 发布 Story（MFA 可选）
 
-正式发布只能由 Publisher 在 AAL2 会话中完成。
+正式发布需要有效的 Publisher 角色，邮箱和密码登录后的会话即可使用。
+MFA 状态页仍支持自愿绑定和验证 authenticator，不是编辑或发布的前置条件。
 
-1. 打开后台的 MFA 状态页。
-2. 如果尚未绑定 authenticator，通过 **Enroll** 页面扫描二维码并验证一次六位验证码。
-3. 如果已经绑定，通过 **Challenge** 页面输入当前六位验证码，使会话达到 AAL2。
-4. 返回状态为 Approved 的 Story。
-5. 在 Story transitions 中选择 **Publish or schedule**。
-6. 填写 UTC 发布时间：
-   - 当前或过去时间：立即公开；
-   - 未来时间：定时公开。
-7. 阅读并勾选发布确认框。
-8. 再次选择 **Publish or schedule**。
+1. 打开状态为 Approved 的 Story。
+2. 在 Story transitions 中选择 **Publish to Atlas**。
+3. 填写 UTC 发布时间：当前或过去时间立即公开；未来时间定时公开。
+4. 阅读并勾选发布确认框，然后提交。
 
 发布按钮不会绕过数据库检查。发布前必须同时满足：
 
@@ -169,7 +164,7 @@ Draft → Needs Review → Approved → Published
 - 恰好一个未删除的 Primary Place；
 - 每个 Place 都有经过审查的安全 location precision；
 - 至少一个 Active、未删除的 Theme；
-- 当前账号是 Publisher，当前会话为 AAL2；
+- 当前账号具有有效的 Publisher 角色；
 - 已填写 UTC 发布时间并明确确认发布。
 
 ## 10. 发布后检查
@@ -201,11 +196,11 @@ Draft → Needs Review → Approved → Published
 
 ### 已发布 Story 需要暂时撤下
 
-Publisher 在 AAL2 会话中使用 **Unpublish Story**，Story 会回到 Approved。长期移出公开内容可使用 **Archive Story**。不要直接删除数据库记录。
+Publisher 登录后使用 **Unpublish Story**，Story 会回到 Approved。长期移出公开内容可使用 **Archive Story**。不要直接删除数据库记录。
 
 ### 已发布内容需要修正
 
-Publisher 必须在 AAL2 会话中编辑，并勾选“修改将立即影响公开内容”的确认框。系统会保留先前修订记录。
+Publisher 登录后可以编辑，并勾选“修改将立即影响公开内容”的确认框。系统会保留先前修订记录。
 
 ## 12. 安全原则
 

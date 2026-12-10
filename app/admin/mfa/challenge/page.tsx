@@ -45,13 +45,13 @@ export default async function MfaChallengePage({
         <h1 id="challenge-heading">Verify this session</h1>
         <p className="admin-auth-introduction">
           Password authentication established AAL1. Enter a current TOTP code
-          from a verified authenticator to reach AAL2 for sensitive Publisher
-          operations.
+          from a verified authenticator to optionally verify this session at AAL2.
+          Editorial access and publishing depend on your active role.
         </p>
         <MfaChallengeForm factors={mfa.verifiedTotpFactors} next={next} />
         <div className="admin-auth-links">
           <Link href="/admin/mfa">Return to MFA status</Link>
-          <Link href="/admin">Continue to the basic admin shell</Link>
+          <Link href="/admin">Continue to the editorial workspace</Link>
         </div>
         <SignOutForm />
       </section>

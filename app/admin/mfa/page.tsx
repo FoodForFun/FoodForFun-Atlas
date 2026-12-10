@@ -27,7 +27,7 @@ export default async function MfaStatusPage({
         <h1>Multi-factor authentication</h1>
         <p>
           Review enrolled authenticators and the assurance level of this signed-in
-          session. Publisher-sensitive operations require AAL2 at the database.
+          session. MFA is optional; publishing still requires an active Publisher role.
         </p>
       </header>
 
@@ -71,7 +71,7 @@ export default async function MfaStatusPage({
         <p className="eyebrow">Available action</p>
         <h2 id="mfa-action-heading">
           {mfa.sessionState === "verified"
-            ? "This session is ready for AAL2 operations"
+            ? "This session has completed optional second-factor verification"
             : mfa.sessionState === "challenge-required"
               ? "Verify this session"
               : mfa.sessionState === "enrollment-required"

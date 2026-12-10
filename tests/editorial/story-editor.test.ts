@@ -194,7 +194,7 @@ test("Editors manage non-public workflow but cannot publish or delete", () => {
   assert.equal(approved.canDelete, false);
 });
 
-test("Publisher-sensitive actions remain unavailable at AAL1", () => {
+test("Password-only Publisher enables confirmed publication, correction, and recovery paths", () => {
   const approved = getStoryCapabilities({
     aal: "aal1",
     role: "publisher",
@@ -203,32 +203,6 @@ test("Publisher-sensitive actions remain unavailable at AAL1", () => {
   });
   const published = getStoryCapabilities({
     aal: "aal1",
-    role: "publisher",
-    story: createStory({
-      published_at: "2026-08-12T00:00:00.000Z",
-      status: "published",
-    }),
-    userId: ownerId,
-  });
-
-  assert.equal(approved.canDelete, false);
-  assert.equal(
-    approved.transitions.some(({ status }) => status === "published"),
-    false,
-  );
-  assert.equal(published.canEdit, false);
-  assert.deepEqual(published.transitions, []);
-});
-
-test("Publisher AAL2 enables confirmed publication, correction, and recovery paths", () => {
-  const approved = getStoryCapabilities({
-    aal: "aal2",
-    role: "publisher",
-    story: createStory({ status: "approved" }),
-    userId: ownerId,
-  });
-  const published = getStoryCapabilities({
-    aal: "aal2",
     role: "publisher",
     story: createStory({
       published_at: "2026-08-12T00:00:00.000Z",
@@ -237,7 +211,7 @@ test("Publisher AAL2 enables confirmed publication, correction, and recovery pat
     userId: ownerId,
   });
   const deleted = getStoryCapabilities({
-    aal: "aal2",
+    aal: "aal1",
     role: "publisher",
     story: createStory({ deleted_at: "2026-08-12T01:00:00.000Z" }),
     userId: ownerId,
@@ -337,11 +311,11 @@ test("all Story writes use the five protected Phase A RPCs", () => {
   assert.doesNotMatch(storyForm, /created_by|updated_by|published_by|deleted_by/);
 });
 
-test("approved daily packages require Publisher AAL2 and protected import/publication RPCs", () => {
+test("approved daily packages require the Publisher role and protected import/publication RPCs", () => {
   const actions = readFileSync("app/admin/stories/import/actions.ts", "utf8");
   const page = readFileSync("app/admin/stories/import/page.tsx", "utf8");
   assert.match(actions, /role !== "publisher"/);
-  assert.match(actions, /identity\.aal !== "aal2"/);
+  assert.doesNotMatch(actions, /identity\.aal !== "aal2"/);
   assert.match(actions, /import_approved_atlas_package/);
   assert.match(actions, /transition_story_status/);
   assert.doesNotMatch(actions, /service[_-]?role/i);

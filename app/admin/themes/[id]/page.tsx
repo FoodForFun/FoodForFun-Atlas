@@ -80,9 +80,8 @@ export default async function ThemeEditorPage({
 
       {!theme.is_active && !capabilities.canReactivate ? (
         <p className="admin-status-banner" role="status">
-          Reactivation requires a Publisher AAL2 session and explicit confirmation. {access.role === "publisher" ? (
-            <Link href="/admin/mfa/challenge">Verify this session</Link>
-          ) : null}
+          Reactivation requires an active Publisher role, an undeleted Theme,
+          and explicit confirmation.
         </p>
       ) : null}
 

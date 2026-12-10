@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ImportAtlasPackagePage() {
   const access = await requireEditorialAccess("/admin/stories/import");
-  const canPublish = access.role === "publisher" && access.identity.aal === "aal2";
+  const canPublish = access.role === "publisher";
   return (
     <main className="admin-page admin-story-page">
       <nav className="admin-breadcrumb" aria-label="Admin breadcrumb">
@@ -18,7 +18,7 @@ export default async function ImportAtlasPackagePage() {
         <div><p className="eyebrow">Daily intake</p><h1>Publish to Atlas</h1><p>Import the confirmed daily package, reuse matching Sources, Places, and Themes, and publish the bilingual Story in one operation.</p></div>
       </header>
       {canPublish ? <PublishPackageForm /> : (
-        <section className="admin-empty-state"><h2>Publisher MFA required</h2><p>This operation creates structured records and makes the Story public immediately.</p><Link className="admin-primary-link" href="/admin/mfa/challenge?next=%2Fadmin%2Fstories%2Fimport">Verify this session</Link></section>
+        <section className="admin-empty-state"><h2>Publisher role required</h2><p>This operation creates structured records and makes the Story public immediately.</p><p>Ask an administrator to review your editorial role.</p></section>
       )}
     </main>
   );
