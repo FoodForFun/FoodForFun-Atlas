@@ -132,6 +132,7 @@ test("Story metadata includes only safe real image and publication values", () =
   });
   assert.equal("images" in (safeFallback.openGraph ?? {}), false);
   assert.equal("publishedTime" in (safeFallback.openGraph ?? {}), false);
+  assert.ok(safeFallback.twitter && "card" in safeFallback.twitter);
   assert.equal(safeFallback.twitter?.card, "summary");
   assert.equal(getSafeSocialImageUrl("javascript:alert(1)"), null);
   assert.equal(getSafeSocialImageUrl(`https://example.com/${"x".repeat(2_100)}`), null);
