@@ -141,7 +141,6 @@ export function validateRelationshipInput(input: RelationshipInput):
 }
 
 export function canManageStoryRelationships({
-  aal,
   role,
   story,
   userId,
@@ -153,7 +152,7 @@ export function canManageStoryRelationships({
 }) {
   if (story.deleted_at) return false;
   if (story.status === "published") {
-    return role === "publisher" && aal === "aal2";
+    return role === "publisher";
   }
   if (role === "publisher") return true;
   if (role === "editor") {

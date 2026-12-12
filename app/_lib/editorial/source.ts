@@ -351,7 +351,6 @@ export function validateSourcePrivateInput(input: SourcePrivateInput):
 }
 
 export function getSourceCapabilities({
-  aal,
   requiresPublicationAssurance,
   role,
   source,
@@ -367,7 +366,7 @@ export function getSourceCapabilities({
   const canEdit =
     !source.deleted_at &&
     (requiresPublicationAssurance
-      ? role === "publisher" && aal === "aal2"
+      ? role === "publisher"
       : role === "publisher" || role === "editor" || isOwner);
 
   return {

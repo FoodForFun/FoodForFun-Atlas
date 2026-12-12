@@ -1,5 +1,8 @@
 # FoodForFun Atlas — Phase F Theme Editor MVP
 
+> Policy update (2026-12-10): [Optional Publisher MFA](27_Optional_Publisher_MFA.md)
+> supersedes the mandatory AAL2 requirements described in this historical phase document.
+
 **Status:** Implemented and merged
 
 **Last Updated:** August 2026

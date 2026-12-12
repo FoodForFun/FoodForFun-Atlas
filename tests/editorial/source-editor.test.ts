@@ -149,7 +149,7 @@ test("Source capabilities mirror ownership and publication assurance boundaries"
   assert.equal(ownContributor.canEditMetadata, true);
   assert.equal(otherContributor.canEditMetadata, false);
   assert.equal(publicEditor.canEditPrivateDetails, false);
-  assert.equal(publicPublisherAal1.canEditMetadata, false);
+  assert.equal(publicPublisherAal1.canEditMetadata, true);
   assert.equal(publicPublisherAal2.canEditMetadata, true);
   assert.equal(publicPublisherAal2.canEditPrivateDetails, true);
 });

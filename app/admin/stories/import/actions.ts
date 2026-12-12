@@ -40,8 +40,8 @@ export async function publishAtlasPackageAction(
 ): Promise<AtlasImportActionState> {
   void _state;
   const access = await requireEditorialAccess("/admin/stories/import");
-  if (access.role !== "publisher" || access.identity.aal !== "aal2") {
-    return error("Publish to Atlas requires a Publisher session verified with MFA.");
+  if (access.role !== "publisher") {
+    return error("Publish to Atlas requires a active Publisher session.");
   }
   if (formData.get("confirm_publish") !== "confirm-publish") {
     return error("Confirm that the approved package should become public now.");

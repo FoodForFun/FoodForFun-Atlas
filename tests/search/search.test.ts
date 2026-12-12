@@ -87,7 +87,7 @@ test("Search builds the four bounded public queries and escapes LIKE patterns", 
 
   const result = await searchPublicAtlasWithDependencies("50%_\\dish", {
     createClient: () => client as never,
-    logFailure: assert.fail,
+    logFailure: (error) => assert.fail(String(error)),
   });
 
   assert.equal(result.error, false);
@@ -170,7 +170,7 @@ test("Search deduplicates and caps Stories while preserving Place and Theme grou
 
   const result = await searchPublicAtlasWithDependencies("food", {
     createClient: () => client as never,
-    logFailure: assert.fail,
+    logFailure: (error) => assert.fail(String(error)),
   });
 
   assert.equal(result.error, false);

@@ -85,7 +85,7 @@ test("relationship permissions mirror ownership, lifecycle, and AAL rules", () =
   assert.equal(canManageStoryRelationships({ aal: "aal1", role: "contributor", story: story(), userId: ownerId }), true);
   assert.equal(canManageStoryRelationships({ aal: "aal1", role: "contributor", story: story(), userId: otherId }), false);
   assert.equal(canManageStoryRelationships({ aal: "aal1", role: "editor", story: story({ status: "approved" }), userId: otherId }), true);
-  assert.equal(canManageStoryRelationships({ aal: "aal1", role: "publisher", story: story({ status: "published" }), userId: ownerId }), false);
+  assert.equal(canManageStoryRelationships({ aal: "aal1", role: "publisher", story: story({ status: "published" }), userId: ownerId }), true);
   assert.equal(canManageStoryRelationships({ aal: "aal2", role: "publisher", story: story({ status: "published" }), userId: ownerId }), true);
   assert.equal(canManageStoryRelationships({ aal: "aal2", role: "publisher", story: story({ deleted_at: "2026-08-14T00:00:00.000Z" }), userId: ownerId }), false);
 });

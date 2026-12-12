@@ -75,7 +75,7 @@ test("Theme capabilities mirror role, active state, deletion, and AAL", () => {
   );
   assert.equal(
     getThemeCapabilities({ aal: "aal1", role: "publisher", theme: createTheme({ is_active: false }) }).canReactivate,
-    false,
+    true,
   );
   assert.equal(
     getThemeCapabilities({ aal: "aal2", role: "publisher", theme: createTheme({ is_active: false }) }).canReactivate,

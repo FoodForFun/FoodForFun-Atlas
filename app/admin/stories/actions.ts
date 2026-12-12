@@ -359,7 +359,7 @@ export async function softDeleteStoryAction(
       }).canDelete
     ) {
       return errorState(
-        "A confirmed Publisher AAL2 session is required to soft-delete this Story.",
+        "A confirmed Publisher session is required to soft-delete this Story.",
       );
     }
 
@@ -423,7 +423,7 @@ export async function restoreStoryAction(
       }).canRestore
     ) {
       return errorState(
-        "A confirmed Publisher AAL2 session is required to restore this Story.",
+        "A confirmed Publisher session is required to restore this Story.",
       );
     }
 

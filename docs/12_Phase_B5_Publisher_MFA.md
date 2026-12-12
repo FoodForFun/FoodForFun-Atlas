@@ -1,5 +1,8 @@
 # FoodForFun Atlas — Phase B.5 Publisher MFA
 
+> Policy update (2026-12-10): [Optional Publisher MFA](27_Optional_Publisher_MFA.md)
+> supersedes the mandatory AAL2 requirements described in this historical phase document.
+
 **Status:** Implemented for review; Production activation is not authorized
 
 **Last Updated:** August 2026

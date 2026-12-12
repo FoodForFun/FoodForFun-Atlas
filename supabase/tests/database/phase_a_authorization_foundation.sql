@@ -37,7 +37,7 @@ values
   ('public.update_story_relationship(text,uuid,uuid,integer,jsonb,boolean)', 'authenticated_editorial_rpc', false, true),
   ('public.delete_story_relationship(text,uuid,uuid,integer,boolean)', 'authenticated_editorial_rpc', false, true),
   ('private.current_editorial_role()', 'internal_security_helper', false, false),
-  ('private.publisher_has_aal2()', 'internal_security_helper', false, false),
+  ('private.is_active_publisher()', 'internal_security_helper', false, false),
   ('private.can_update_story(uuid)', 'internal_security_helper', false, false),
   ('private.can_manage_story_relationship(uuid)', 'internal_security_helper', false, false),
   ('private.source_requires_publication_assurance(uuid)', 'internal_security_helper', false, false),
@@ -777,7 +777,7 @@ select extensions.throws_ok(
 select extensions.throws_ok(
   'select public.restore_relationship_revision(1, false)',
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'an authenticated non-member cannot restore Story relationships'
 );
 select extensions.throws_ok(
@@ -788,7 +788,7 @@ select extensions.throws_ok(
       false
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'an authenticated non-member cannot soft-delete entities'
 );
 select extensions.throws_ok(
@@ -799,7 +799,7 @@ select extensions.throws_ok(
       false
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'an authenticated non-member cannot restore soft-deleted entities'
 );
 select extensions.throws_ok(
@@ -816,7 +816,7 @@ select extensions.throws_ok(
 select extensions.throws_ok(
   'select public.restore_editorial_revision(1, 1, false)',
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'an authenticated non-member cannot restore revisions'
 );
 select extensions.is(
@@ -866,7 +866,7 @@ reset role;
 select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000004', true);
 select set_config(
   'request.jwt.claims',
-  '{"sub":"10000000-0000-0000-0000-000000000004","role":"authenticated","aal":"aal2"}',
+  '{"sub":"10000000-0000-0000-0000-000000000004","role":"authenticated","aal":"aal1"}',
   true
 );
 set local role authenticated;
@@ -1125,7 +1125,7 @@ select extensions.throws_ok(
     from public.editorial_stories
     where slug = 'contributor-story'$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'an Editor cannot publish a Story'
 );
 select extensions.throws_ok(
@@ -1152,7 +1152,7 @@ select extensions.throws_ok(
       true
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'an Editor cannot soft-delete through the protected function'
 );
 select extensions.is(
@@ -1185,11 +1185,11 @@ select extensions.throws_ok(
       'published',
       1,
       now(),
-      true
+      false
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
-  'an AAL1 Publisher cannot publish'
+  'Confirmed Publisher session required',
+  'an unconfirmed AAL1 Publisher cannot publish'
 );
 select extensions.throws_ok(
   $$select public.update_editorial_entity(
@@ -1197,11 +1197,11 @@ select extensions.throws_ok(
       '20000000-0000-0000-0000-000000000001',
       1,
       '{"summary":"AAL1 bypass"}'::jsonb,
-      true
+      false
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required for published Story edits',
-  'an AAL1 Publisher cannot edit currently published Story content'
+  'Confirmed Publisher session required for published Story edits',
+  'an unconfirmed AAL1 Publisher cannot edit currently published Story content'
 );
 select extensions.throws_ok(
   $$select public.update_editorial_entity(
@@ -1209,11 +1209,11 @@ select extensions.throws_ok(
       '50000000-0000-0000-0000-000000000001',
       1,
       '{"original_title":"AAL1 public Source bypass"}'::jsonb,
-      true
+      false
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required for public Source edits',
-  'an AAL1 Publisher cannot edit public Source metadata'
+  'Confirmed Publisher session required for public Source edits',
+  'an unconfirmed AAL1 Publisher cannot edit public Source metadata'
 );
 select extensions.throws_ok(
   $$update public.stories
@@ -1229,11 +1229,11 @@ select extensions.throws_ok(
       '20000000-0000-0000-0000-000000000001',
       '50000000-0000-0000-0000-000000000001',
       1,
-      true
+      false
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required for published Story relationships',
-  'an AAL1 Publisher cannot delete a public relationship'
+  'Confirmed Publisher session required for published Story relationships',
+  'an unconfirmed AAL1 Publisher cannot delete a public relationship'
 );
 select extensions.throws_ok(
   $$delete from public.story_sources
@@ -1248,18 +1248,18 @@ select extensions.throws_ok(
       'sources',
       '50000000-0000-0000-0000-000000000002',
       1,
-      true
+      false
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
-  'an AAL1 Publisher cannot soft-delete'
+  'Confirmed Publisher session required',
+  'an unconfirmed AAL1 Publisher cannot soft-delete'
 );
 
 reset role;
 select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000003', true);
 select set_config(
   'request.jwt.claims',
-  '{"sub":"10000000-0000-0000-0000-000000000003","role":"authenticated","aal":"aal2"}',
+  '{"sub":"10000000-0000-0000-0000-000000000003","role":"authenticated","aal":"aal1"}',
   true
 );
 set local role authenticated;
@@ -1282,7 +1282,7 @@ select extensions.throws_ok(
       null
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'NULL confirmation fails closed for publication'
 );
 select extensions.throws_ok(
@@ -1294,7 +1294,7 @@ select extensions.throws_ok(
       false
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'false confirmation fails closed for publication'
 );
 select extensions.throws_ok(
@@ -1305,7 +1305,7 @@ select extensions.throws_ok(
       now()
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'omitted confirmation fails closed for publication'
 );
 select extensions.lives_ok(
@@ -1316,7 +1316,7 @@ select extensions.lives_ok(
       now(),
       true
     )$$,
-  'a confirmed aal2 Publisher can publish a complete Story'
+  'a confirmed password-only Publisher can publish a complete Story'
 );
 select extensions.throws_ok(
   $$select public.transition_story_status(
@@ -1327,7 +1327,7 @@ select extensions.throws_ok(
       null
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'NULL confirmation fails closed for unpublication'
 );
 select extensions.throws_ok(
@@ -1339,7 +1339,7 @@ select extensions.throws_ok(
       false
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'false confirmation fails closed for unpublication'
 );
 select extensions.lives_ok(
@@ -1350,7 +1350,7 @@ select extensions.lives_ok(
       null,
       true
     )$$,
-  'a confirmed aal2 Publisher can unpublish to Approved'
+  'a confirmed password-only Publisher can unpublish to Approved'
 );
 select extensions.lives_ok(
   $$select public.transition_story_status(
@@ -1360,7 +1360,7 @@ select extensions.lives_ok(
       now(),
       true
     )$$,
-  'a confirmed aal2 Publisher can republish after review'
+  'a confirmed password-only Publisher can republish after review'
 );
 select extensions.lives_ok(
   $$select public.transition_story_status(
@@ -1370,7 +1370,7 @@ select extensions.lives_ok(
       null,
       true
     )$$,
-  'a confirmed aal2 Publisher can archive a published Story'
+  'a confirmed password-only Publisher can archive a published Story'
 );
 select extensions.throws_ok(
   $$select public.update_editorial_entity(
@@ -1407,7 +1407,7 @@ select extensions.throws_ok(
       null
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'NULL confirmation fails closed for revision restoration'
 );
 select extensions.throws_ok(
@@ -1423,7 +1423,7 @@ select extensions.throws_ok(
       false
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'false confirmation fails closed for revision restoration'
 );
 select extensions.lives_ok(
@@ -1438,7 +1438,7 @@ select extensions.lives_ok(
       6,
       true
     )$$,
-  'a confirmed aal2 Publisher can restore an editorial revision'
+  'a confirmed password-only Publisher can restore an editorial revision'
 );
 select extensions.throws_ok(
   $$select public.update_editorial_entity(
@@ -1449,7 +1449,7 @@ select extensions.throws_ok(
       null
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required for public Source edits',
+  'Confirmed Publisher session required for public Source edits',
   'NULL confirmation fails closed for public Source edits'
 );
 select extensions.lives_ok(
@@ -1460,7 +1460,7 @@ select extensions.lives_ok(
       '{"original_title":"Reviewed public Source"}'::jsonb,
       true
     )$$,
-  'a confirmed aal2 Publisher can correct public Source metadata'
+  'a confirmed password-only Publisher can correct public Source metadata'
 );
 select extensions.throws_ok(
   $$select public.update_source_private_details(
@@ -1470,7 +1470,7 @@ select extensions.throws_ok(
       null
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required for public Source review changes',
+  'Confirmed Publisher session required for public Source review changes',
   'NULL confirmation fails closed for public Source review changes'
 );
 select extensions.lives_ok(
@@ -1480,7 +1480,7 @@ select extensions.lives_ok(
       '{"rights_note":"Reviewed public Source rights"}'::jsonb,
       true
     )$$,
-  'a confirmed aal2 Publisher can update public Source review details'
+  'a confirmed password-only Publisher can update public Source review details'
 );
 select extensions.throws_ok(
   $$select public.soft_delete_entity(
@@ -1490,7 +1490,7 @@ select extensions.throws_ok(
       null
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'NULL confirmation fails closed for soft deletion'
 );
 select extensions.throws_ok(
@@ -1501,7 +1501,7 @@ select extensions.throws_ok(
       false
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'false confirmation fails closed for soft deletion'
 );
 select extensions.lives_ok(
@@ -1511,7 +1511,7 @@ select extensions.lives_ok(
       1,
       true
     )$$,
-  'a confirmed aal2 Publisher can soft-delete an unreferenced Source'
+  'a confirmed password-only Publisher can soft-delete an unreferenced Source'
 );
 select extensions.throws_ok(
   $$select public.restore_soft_deleted_entity(
@@ -1521,7 +1521,7 @@ select extensions.throws_ok(
       null
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'NULL confirmation fails closed for restoration'
 );
 select extensions.throws_ok(
@@ -1532,7 +1532,7 @@ select extensions.throws_ok(
       false
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'false confirmation fails closed for restoration'
 );
 select extensions.lives_ok(
@@ -1542,7 +1542,7 @@ select extensions.lives_ok(
       2,
       true
     )$$,
-  'a confirmed aal2 Publisher can restore a soft-deleted Source'
+  'a confirmed password-only Publisher can restore a soft-deleted Source'
 );
 select extensions.throws_ok(
   $$select public.update_story_relationship(
@@ -1577,7 +1577,7 @@ select extensions.throws_ok(
       null
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required for published Story relationships',
+  'Confirmed Publisher session required for published Story relationships',
   'NULL confirmation fails closed for public relationship deletion'
 );
 select extensions.throws_ok(
@@ -1589,7 +1589,7 @@ select extensions.throws_ok(
       false
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required for published Story relationships',
+  'Confirmed Publisher session required for published Story relationships',
   'false confirmation fails closed for public relationship deletion'
 );
 select extensions.lives_ok(
@@ -1600,7 +1600,7 @@ select extensions.lives_ok(
       1,
       true
     )$$,
-  'a confirmed aal2 Publisher can delete a public relationship'
+  'a confirmed password-only Publisher can delete a public relationship'
 );
 select extensions.throws_ok(
   $$select public.restore_relationship_revision(
@@ -1614,7 +1614,7 @@ select extensions.throws_ok(
       null
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'NULL confirmation fails closed for relationship restoration'
 );
 select extensions.throws_ok(
@@ -1629,7 +1629,7 @@ select extensions.throws_ok(
       false
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required',
+  'Confirmed Publisher session required',
   'false confirmation fails closed for relationship restoration'
 );
 select extensions.lives_ok(
@@ -1643,7 +1643,7 @@ select extensions.lives_ok(
       ),
       true
     )$$,
-  'a confirmed aal2 Publisher can restore a deleted relationship'
+  'a confirmed password-only Publisher can restore a deleted relationship'
 );
 select extensions.lives_ok(
   $$select public.set_theme_active(
@@ -1662,7 +1662,7 @@ select extensions.throws_ok(
       null
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required for restoration',
+  'Confirmed Publisher session required for restoration',
   'NULL confirmation fails closed for Theme restoration'
 );
 select extensions.throws_ok(
@@ -1673,7 +1673,7 @@ select extensions.throws_ok(
       false
     )$$,
   '42501',
-  'Confirmed Publisher aal2 session required for restoration',
+  'Confirmed Publisher session required for restoration',
   'false confirmation fails closed for Theme restoration'
 );
 select extensions.lives_ok(
@@ -1683,7 +1683,7 @@ select extensions.lives_ok(
       2,
       true
     )$$,
-  'a confirmed aal2 Publisher can restore an inactive Theme'
+  'a confirmed password-only Publisher can restore an inactive Theme'
 );
 select extensions.throws_ok(
   $$delete from public.sources

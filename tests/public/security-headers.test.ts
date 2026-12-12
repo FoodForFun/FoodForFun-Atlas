@@ -7,6 +7,7 @@ async function getGlobalHeaders() {
   assert.equal(nextConfig.poweredByHeader, false);
   assert.equal(typeof nextConfig.headers, "function");
 
+  assert.ok(nextConfig.headers);
   const rules = await nextConfig.headers();
   assert.equal(rules.length, 1);
   assert.equal(rules[0].source, "/(.*)");

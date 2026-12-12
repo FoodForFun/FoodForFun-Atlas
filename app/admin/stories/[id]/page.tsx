@@ -160,13 +160,6 @@ export default async function StoryEditorPage({
         </p>
       ) : null}
 
-      {access.role === "publisher" && access.identity.aal === "aal1" ? (
-        <p className="admin-status-banner" role="status">
-          Publication, published corrections and connections, archival,
-          deletion, and recovery require AAL2. {" "}
-          <Link href="/admin/mfa/challenge">Verify this session</Link>.
-        </p>
-      ) : null}
 
       <section className="admin-story-metadata" aria-labelledby="metadata-heading">
         <div className="admin-section-heading">
@@ -215,7 +208,7 @@ export default async function StoryEditorPage({
               storyId={story.id}
             />
           ) : (
-            <p>A Publisher AAL2 session is required to restore this Story.</p>
+            <p>A Publisher session is required to restore this Story.</p>
           )}
         </section>
       ) : (
@@ -305,7 +298,7 @@ export default async function StoryEditorPage({
                 storyId={story.id}
               />
             ) : (
-              <p>A Publisher AAL2 session is required for soft deletion.</p>
+              <p>A Publisher session is required for soft deletion.</p>
             )}
           </section>
         </>

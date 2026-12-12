@@ -84,21 +84,20 @@ The public application still has no database writes. Phase A database
 authorization and RPC privilege remediation are applied in Production. Phase B
 adds invite-only Supabase email/password authentication and a minimal `/admin`
 shell that requires an active database membership. Phase B.5 adds member-only TOTP enrollment,
-challenge, and MFA status routes so Publisher sessions can reach `aal2` before
-sensitive work. Phase C adds the reviewed Story Editor application layer on the
+challenge, and MFA status routes for optional second-factor verification. Phase C adds the reviewed Story Editor application layer on the
 existing protected Phase A RPCs: member-only list/create/edit/preview,
 optimistic concurrency, role-aware workflow transitions, and confirmed
-Publisher AAL2 publication and recovery actions. It does not add user
+Publisher publication and recovery actions. It does not add user
 management, direct table writes, image uploads, or the Source/Place/Theme
 editors. Phase D adds member-only Source list/create/edit routes with separate
 public-safe metadata and private transcript/rights forms, duplicate warnings,
-independent lock versions, and Publisher AAL2 confirmation for Sources connected
+independent lock versions, and Publisher confirmation for Sources connected
 to published or scheduled Stories. Phase E adds protected Story connections to
 existing Sources, Places, and Themes with per-relationship concurrency and
-Publisher AAL2 confirmation for published changes. Phase F adds a protected
+Publisher confirmation for published changes. Phase F adds a protected
 Theme list/create/edit workspace,
 role-aware read-only access, duplicate warnings, optimistic concurrency, and
-Publisher AAL2 confirmation before inactive Themes return to public discovery.
+Publisher confirmation before inactive Themes return to public discovery.
 Phase G adds a protected Place list/create/edit workspace with hierarchy checks,
 duplicate warnings, optimistic concurrency, and explicit public location
 precision controls. Phase H adds the public About page with editorial methods,
@@ -113,6 +112,9 @@ Phase L adds a database-enforced public coordinate boundary. [Map V1](docs/26_Ma
 uses MapLibre shop markers linked directly to Stories while preserving approved
 public location precision. Phase M adds reproducible application and isolated database
 validation in GitHub Actions.
+
+Publisher MFA is now optional. See [the current policy](docs/27_Optional_Publisher_MFA.md)
+for password-only access, retained safeguards, and database deployment requirements.
 
 ## Project Documentation
 
