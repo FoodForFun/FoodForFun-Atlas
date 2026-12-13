@@ -63,7 +63,7 @@ export async function getPublicMapPoints(): Promise<PublicMapResult> {
         "place_id",
         places.map(({ id }) => id),
       )
-      .eq("is_primary", true)
+      .or("is_primary.eq.true,relationship_type.eq.featured")
       .order("display_order", { ascending: true })
       .limit(publicMapRelationshipLimit);
 
