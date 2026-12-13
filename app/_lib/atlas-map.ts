@@ -17,8 +17,9 @@ export function buildAtlasMapPosts(points: PublicMapPoint[]): AtlasMapPost[] {
       const iconType = Object.hasOwn(shopIcons, place.place_type ?? "")
         ? place.place_type as IconType : "restaurant";
       for (const story of place.stories) {
-        if (!posts.has(story.id)) posts.set(story.id, {
-          id: story.id, title: story.title, slug: story.slug,
+        const markerId = `${story.id}:${place.id}`;
+        if (!posts.has(markerId)) posts.set(markerId, {
+          id: markerId, title: story.title, slug: story.slug,
           locationName: place.name, latitude: point.latitude,
           longitude: point.longitude, iconType,
         });

@@ -5,15 +5,17 @@ link directly to /atlas/[slug], an alias of the existing /stories/[slug] page
 with its existing canonical metadata. There are no popups or clusters.
 
 The existing get_public_map_places RPC remains the only coordinate read boundary.
-Only published Stories returned through RLS and their is_primary Place relationship
-are used. Each Story has one marker. Hidden or unlocated primary Places are omitted;
-secondary Places are not substituted. Overlapping Stories remain available in the
-text index. Exact versus approximate public precision is preserved.
+Only published Stories returned through RLS and their primary or explicitly
+featured Place relationships are used. A multi-shop Story has one marker for each
+public featured Place. Repeated copies of the same Story/Place pair are deduplicated;
+different Places keep separate markers linked to the same Story. Merely mentioned,
+origin, and setting Places are excluded unless primary. Hidden or unlocated Places
+are omitted. Exact versus approximate public precision is preserved.
 
 AtlasMapPost maps Place.name to locationName and Place.place_type to iconType:
 restaurant, yatai, izakaya, cafe, market; other types use the restaurant icon.
 Use the existing Place editor to set the type and reviewed coordinates, then
-mark that Place as primary in the Story editor. No schema migration or duplicate
+mark that Place as primary or Featured in the Story editor. No schema migration or duplicate
 Story coordinate storage is required. Existing editorial content is not changed.
 
 predev/prebuild copy the installed MapLibre worker AND shared module into public/maplibre.

@@ -89,6 +89,7 @@ test("Map reads only the safe public projection and stays bounded and fail-safe"
   assert.equal(publicMapRelationshipLimit, 600);
   assert.match(server, /\.rpc\("get_public_map_places"\)/);
   assert.match(server, /\.from\("story_places"\)/);
+  assert.match(server, /is_primary\.eq\.true,relationship_type\.eq\.featured/);
   assert.doesNotMatch(server, /\.from\("places"\)/);
   assert.doesNotMatch(server, /service[_-]?role/i);
   assert.match(server, /return \{ data: null, error: true \}/);
